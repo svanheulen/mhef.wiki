@@ -1,0 +1,1 @@
+The DATA.BIN file on the Monster Hunter UMDs contains all of the quests, graphics, musics, dialog, etc. It's partially encrypted and seems to use the same encryption table for every Monster Hunter game.
