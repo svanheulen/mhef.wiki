@@ -1,0 +1,1 @@
+All the Monster Hunter Games for the PSP have a download option at the main menu where you can download new event and challenge quests. They're encrypted but they work on all regional variants of the same game.
