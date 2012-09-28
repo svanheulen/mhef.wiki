@@ -1,0 +1,1 @@
+The servers used to host the event quest downloads require a certain User-Agent HTTP header depending on the page you're trying to access. If you try accessing a page with the wrong User-Agent you'll get a 403 error page.
