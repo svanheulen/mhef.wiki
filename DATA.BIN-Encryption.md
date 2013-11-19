@@ -1,13 +1,10 @@
-The DATA.BIN file on the Monster Hunter UMDs contains all of the quests, graphics, musics, dialog, etc. Only Monster Hunter Portable 3rd and 2nd G encrypt the DATA.BIN and there are a few files that are left unencrypted such as the movies.
+The DATA.BIN file on the Monster Hunter UMDs contains all of the quests, graphics, sounds, dialog, etc. Only Monster Hunter Freedom Unite, Monster Hunter Portable 2nd G and Monster Hunter Portable 3rd encrypt the DATA.BIN and there are a few files that are left unencrypted such as the movies.
 
-##Table of Contents
-The DATA.BIN is a sort of archive which starts out with a table of contents for the files it contains which is split into two sections.  
-The first section is a list of block offsets for the start of each file inside the DATA.BIN file, where a block is 2048 bytes. Each entry is a 32 bit integer and the last entry in this section will be the block offset of the end of the DATA.BIN file.  
-The second section is a list of the exact sizes for some of the files. Each entry is a 32 bit integer that gives a zero based index to a file entry in the first section and another 32 bit integer that gives the exact length of the specified file.
+##Format
+The DATA.BIN is a sort of archive that contains files that are aligned to 2KiB blocks. The first file is a table of contents for the remaining files. The table of contents starts out with a list of 2KiB block offsets for each of the remaining files followed by the 2KiB block offset of the end of the DATA.BIN file. You can use the first entry in the table of contents to determine the size of the table of contents.
 
-##Decryption
-To decrypt a section of the DATA.BIN you must start at the beginning of a 2048 byte block and initialize the key with the block number. Each encrypted section is a certain number of blocks and if the file is not a multiple of 2048 bytes it is padded with a static sequence of bytes.
+##Encryption
+The encryption method for the files in the DATA.BIN file is an XOR cipher followed by a substitution cipher. Each file is encrypted separately so you must seed the XOR cipher with the 2KiB block address at the start of each file. The files that are not encrypted are not indicated in the DATA.BIN, they are stored in the game's executable.
 
-##Location of functions in Monster Hunter Portable 3rd
-I found these function using PSPLink by putting a break point on `sceIoRead` and following the code.
-The decryption function can be found at `0x0886278C` and the key initialization function can be found at `0x0886233C` in memory.
+##Game Functions
+The retrieval and decryption of files from the DATA.BIN file is handled by a thread named `fakeRofsLoader` which controls two other threads with event flags. The thread named `transferThread` handles moving the data around and the thread named `sha1Thread` handles decrypting the data.
