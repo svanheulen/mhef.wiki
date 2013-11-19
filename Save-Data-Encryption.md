@@ -1,6 +1,10 @@
-Save data on the PSP is encrypted with a per-game key but that's easily circumvented on custom firmware with a plugin like Savegame Deemer. The problem with Monster Hunter save data is that the newest generations have their own layer of encryption inside the normal PSP encryption. They started doing this in 2nd G and on.
+Beside the native PSP encryption there is a second layer of encryption for save data in Monster Hunter Freedom Unite, Monster Hunter Portable 2nd G and Monster Hunter Portable 3rd.
 
-My guess is that they added this because Monster Hunter fans outside of Japan would get the Japanese version, since it came out so much earlier, and then convert their save data to the English version with Savegame Deemer once it came out. Now, with the extra encryption, each regional version of the game has a different hash salt for verifying the save data. So for instance, the English version of Monster Hunter Freedom Unite can not verify the save data from Monster Hunter Portable 2nd G.
+##Format
+The save data has a footer containing the 20 byte SHA1 hash followed by 32 bit integer seed used for the XOR cipher.
 
-##Location of functions in Monster Hunter Portable 3rd
-The save data encryption and decryption happens in the thread called `checksumThread` and the thread entry is at `0x0888f730` in memory.
+##Encryption
+First a hash is made of the unencrypted save data excluding the last 12 bytes and including a salt string. The hash is then appended to the save data and a substitution cipher is applied. Next the save data with the hash is encrypted using the same process as the DATA.BIN file but with a random XOR seed. The substitution cipher is then applied twice to the XOR seed and that gets appended to the save data and hash.
+
+##Game Functions
+The save data encryption is handled by a thread named `calcSumThread` and the decryption is handled by a thread named `checkSumThread`. There is also a thread named `checkSumThread2G` in Monster Hunter Portable 3rd for importing save data from Monster Hunter Portable 2nd G.
