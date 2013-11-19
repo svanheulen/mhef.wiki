@@ -1,4 +1,4 @@
-Quests from the DLC website and stored in the DATA.BIN file are encrypted in Monster Hunter Freedom Unite, Monster Hunter Portable 2nd G and Monster Hunter Portable 3rd.
+Quests from the DLC website and stored in the [DATA.BIN](DATA.BIN Encryption) file are encrypted in Monster Hunter Freedom Unite, Monster Hunter Portable 2nd G and Monster Hunter Portable 3rd.
 
 ###Format
 The encrypted quest data has a header containing four 16 bit integer XOR cipher seeds, followed by the 32 bit integer size of the quest data, followed by the 20 byte SHA1 hash.
