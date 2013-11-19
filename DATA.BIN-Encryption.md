@@ -1,4 +1,4 @@
-The DATA.BIN file on the Monster Hunter UMDs contains all of the quests, graphics, sounds, dialog, etc. Only Monster Hunter Freedom Unite, Monster Hunter Portable 2nd G and Monster Hunter Portable 3rd encrypt the DATA.BIN and there are a few files that are left unencrypted such as the movies.
+The DATA.BIN file on the Monster Hunter UMDs contains all of the [quests][Quest Encryption], graphics, sounds, dialog, etc. Only Monster Hunter Freedom Unite, Monster Hunter Portable 2nd G and Monster Hunter Portable 3rd encrypt the DATA.BIN and there are a few files that are left unencrypted such as the movies.
 
 ###Format
 The DATA.BIN is a sort of archive that contains files that are aligned to 2KiB blocks. The first file is a table of contents for the remaining files. The table of contents starts out with a list of 2KiB block offsets for each of the remaining files followed by the 2KiB block offset of the end of the DATA.BIN file. You can use the first entry in the table of contents to determine the size of the table of contents.
