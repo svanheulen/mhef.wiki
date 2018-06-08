@@ -1,4 +1,4 @@
-**** Archiving this project because I've moved to GitLab ****
+**Archiving this project because I've moved to GitLab**
 
 Technical Articles:  
 [[DATA.BIN Encryption]]  
